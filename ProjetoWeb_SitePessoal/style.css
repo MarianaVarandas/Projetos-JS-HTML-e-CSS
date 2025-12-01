@@ -1,0 +1,248 @@
+
+
+:root {
+  --cor-principal: #D97B74;              
+  --cor-base: #FFF3EF;                   
+  --cor-destaques: #E9A39C;             
+  --cor-nav: #3A2C28;                 
+  --cor-destaques-secundaria: #FFECE5;
+  --cor-texto: #3A2C28;                  
+  --cor-hover: #F1B7B0;  
+  --cor-icones: #3A2C28;               
+}
+
+
+
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* impede que os elementos excedam a porção de área visível (viewport) - garante que sempre esteja dentro do elemento pai*/
+}
+
+/*arredondando bordas da foto*/
+img {
+  border-radius: 25px;
+  transition: transform 0.5s ease;
+}
+
+img:hover{
+    transform: scale(1.2); /* dando destaque em escala para imagem ao passar o mouse*/
+}
+
+
+/* Corpo da página */
+body {
+    height: 100vh; /*100% do viewport height - a altura da tela*/
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-base);
+    color: var(--cor-texto);
+    padding: 20px;
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--cor-principal);
+    color: var(--cor-base);
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* Título no cabeçalho */
+header h1 {
+    font-size: 1.5rem; /*para responsividade com navegador, escolhi usar rem. Lembrete: por padrão 1 rem= 
+16 px*/
+}
+
+/* Menu de navegação */
+
+nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--cor-nav);
+    font-weight: bold;
+    display: inline-block; /* lembrete: transform não pega bem em texto solto, tem que criar bloco*/
+    transition: transform 0,3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--cor-hover);
+    transform: scale(1.3)
+}
+
+/* Seções principais */
+section {
+    background-color: var(--cor-destaques-secundaria);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.contato{ 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+}
+
+.contato__formulario{  /*padrão de nomeação: pai__filho*/
+  width: 800px; 
+  margin-left: 0%; 
+} 
+
+.contato__redes{
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: auto;
+  height: auto;
+  background-color: var(--cor-base);
+  justify-content: center;     /* centraliza horizontalmente dentro da área direita */
+  align-items: center;         /* centraliza verticalmente dentro da área direita */
+}
+
+.contato__redes__lista {
+    display: flex;           /* organiza os itens em linha */
+    gap: 20px;               /* espaço entre os ícones */
+    list-style: none;        /* remove bolinhas padrão da lista */
+    padding: 0;              /* remove padding padrão */
+    margin: 10px 0 0 0; 
+}
+
+.contato__redes__icones svg{
+  width: 30px;        /* tamanho do ícone */
+  height: 30px;
+  fill: var(--cor-icones);         /* cor do ícone */
+  transition: fill 0.3s;
+}
+
+
+.contato__redes__icones:hover svg{
+  fill: var(--cor-hover); /* cor ao passar o mouse */
+  transform: scale(1.15);
+}
+
+
+/* Títulos das seções */
+section h3{
+    color: var(--cor-principal);
+    margin-bottom: 10px;
+}
+
+section h2 {
+    color: var(--cor-principal);
+    margin-bottom: 10px;
+}
+
+
+/* Rodapé */
+footer {
+    background-color: var(--cor-principal);
+    color: var(--cor-texto);
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+/* Estilo para listas */
+ul {
+    margin-top: 10px;
+    padding-left: 20px;
+    list-style: none;
+}
+
+/* Formulário de contato */
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid var(--cor-destaques-secundaria);
+    border-radius: 4px;
+}
+
+form input[type="submit"] {
+    background-color: var(--cor-destaques);
+    color: var(--cor-texto);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+form input[type="submit"]:hover {
+    background-color: var(--cor-hover);
+}
+/* adaptando a página para celular */
+
+@media screen and (max-width: 600px) {
+
+  header h1 {
+    font-size: 1.12rem;
+  }
+
+  /* Menu em coluna, ocupando a largura total */
+  nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+  }
+
+  nav ul li {
+    display: block;
+    margin: 10px 0;
+  }
+
+  nav ul li a {
+    font-size: 1.12rem;
+    transform: none; /* para evitar zoom exagerado ao toque */
+  }
+
+  /* Redução de padding e margens das seções */
+  section {
+    padding: 10px;
+    margin-top: 15px;
+  }
+
+  /* Ajusta o tamanho da foto */
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  img:hover{
+    transform: scale(1.05); /* menor aumento no hover pra não exceder o tamanho da tela*/
+}
+
+  /* Ajuste no formulário */
+  form input[type="text"],
+  form input[type="email"],
+  form textarea {
+    font-size: 1rem;
+  }
+
+  form input[type="submit"] {
+    width: 100%;
+  }
+
+  /* Reduz padding do cabeçalho e rodapé pra melhor visibilidade*/
+  header,
+  footer {
+    padding: 10px;
+  }
+}
